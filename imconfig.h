@@ -14,6 +14,13 @@
 
 #pragma once
 
+//---- Antares engine configuration (committed on the 'antares' branch -- imconfig.h option A) --
+// We store a bindless texture index in ImTextureID (an ImU64). Index 0 is a valid bindless slot,
+// so move the "invalid texture" sentinel off 0 (Dear ImGui's default) to -1.
+#define ImTextureID_Invalid ((ImTextureID)-1)
+// Fresh integration -- no legacy callers, so drop the obsolete API surface.
+#define IMGUI_DISABLE_OBSOLETE_FUNCTIONS
+
 //---- Define assertion handler. Defaults to calling assert().
 // - If your macro uses multiple statements, make sure is enclosed in a 'do { .. } while (0)' block so it can be used as a single statement.
 // - Compiling with NDEBUG will usually strip out assert() to nothing, which is NOT recommended because we use asserts to notify of programmer mistakes.
