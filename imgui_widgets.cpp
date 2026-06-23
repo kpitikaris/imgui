@@ -2272,7 +2272,7 @@ static const ImGuiDataTypeInfo GDataTypeInfo[] =
     { sizeof(ImU64),            "U64",  "%I64u","%I64u" },
 #else
     { sizeof(ImS64),            "S64",  "%lld", "%lld"  },  // ImGuiDataType_S64
-    { sizeof(ImU64),            "U64",  "%llu", "%llu"  },
+    { sizeof(ImU64),            "U64",  "%zu", "%llu"  },
 #endif
     { sizeof(float),            "float", "%.3f","%f"    },  // ImGuiDataType_Float (float are promoted to double in va_arg)
     { sizeof(double),           "double","%f",  "%lf"   },  // ImGuiDataType_Double
